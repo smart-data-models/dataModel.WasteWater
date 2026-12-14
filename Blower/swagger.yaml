@@ -1,52 +1,87 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Blower: 
-      $ref: "https://smart-data-models.github.io/dataModel.WasteWater/Blower/model.yaml#/Blower"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.WasteWater/Blower/swagger.yaml
 info:
-  description:  |
-    This entity contains an harmonised description of a Blower made for the Wastewater treatment domain. The entity represents a Blower that are used for aeration purposes in the wastewater treatment process. Important parameters are measured to regulate and measure the amount of airflow is being provided to the aeration tank in the bioreactor. Energy consumption of a blower is also important information for real-time control and optimisation of the wastewater treatment plant.
   title: Blower
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Blower
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.WasteWater/Blower/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.WasteWater/Blower/examples/example-normalized.jsonld"
+  description: This entity contains an harmonised description of a Blower made for the Wastewater treatment domain. The entity represents a Blower that are used for aeration purposes in the wastewater treatment process. Important parameters are measured to regulate and measure the amount of airflow is being provided to the aeration tank in the bioreactor. Energy consumption of a blower is also important information for real-time control and optimisation of the wastewater treatment plant.
+  version: 0.0.1
+externalDocs:
+  description: Blower data model
+  url: https://github.com/smart-data-models/dataModel.WasteWater/tree/master/Blower
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getBlowerEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Blower
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Blower'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.WasteWater/Blower/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Blower:Blower2
+                    type: Blower
+                    airflow: 368.75
+                    description: Blower 2 providing aeration for wastewater treatment process.
+                    energy: 229.89
+                    name: Blower 2
+                    pressure: 84.06
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.WasteWater/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.WasteWater/Blower/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Blower:Blower2
+                    type: Blower
+                    airflow:
+                      type: Property
+                      value: 368.75
+                    description:
+                      type: Property
+                      value: Blower 2 providing aeration for wastewater treatment process.
+                    energy:
+                      type: Property
+                      value: 229.89
+                    name:
+                      type: Property
+                      value: Blower 2
+                    pressure:
+                      type: Property
+                      value: 84.06
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.WasteWater/master/context.jsonld
+components:
+  schemas:
+    Blower:
+      $ref: https://smart-data-models.github.io/dataModel.WasteWater/Blower/model.yaml#/Blower

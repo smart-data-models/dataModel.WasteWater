@@ -1,52 +1,100 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    OffGasStack: 
-      $ref: "https://smart-data-models.github.io/dataModel.WasteWater/OffGasStack/model.yaml#/OffGasStack"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.WasteWater/OffGasStack/swagger.yaml
 info:
-  description:  |
-    This entity contains a harmonised description of a generic Off-gas Stack made for the Wastewater treatment domain. This entity represents stacks that are present in some wastewater treatment plants where the emissions, greenhouse gases included, are emitted.
   title: OffGasStack
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - OffGasStack
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.WasteWater/OffGasStack/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.WasteWater/OffGasStack/examples/example-normalized.jsonld"
+  description: This entity contains a harmonised description of a generic Off-gas Stack made for the Wastewater treatment domain. This entity represents stacks that are present in some wastewater treatment plants where the emissions, greenhouse gases included, are emitted.
+  version: 0.0.1
+externalDocs:
+  description: OffGasStack data model
+  url: https://github.com/smart-data-models/dataModel.WasteWater/tree/master/OffGasStack
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getOffGasStackEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - OffGasStack
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/OffGasStack'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.WasteWater/OffGasStack/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:OffGasStack:OffGasStack2
+                    type: OffGasStack
+                    ch4: 35
+                    co2: 1.8
+                    description: Off gas stack from treatment lane 2.
+                    endsAt: urn:ngsi-ld:WasteWaterJunction:junction4
+                    n2o: 380
+                    name: Off Gas Stack 2
+                    o2: 18.6
+                    startsAt: urn:ngsi-ld:WasteWaterJunction:junction3
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.WasteWater/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.WasteWater/OffGasStack/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:OffGasStack:OffGasStack2
+                    type: OffGasStack
+                    ch4:
+                      type: Property
+                      value: 35
+                    co2:
+                      type: Property
+                      value: 1.8
+                    description:
+                      type: Property
+                      value: Off gas stack from treatment lane 2.
+                    endsAt:
+                      type: Relationship
+                      object: urn:ngsi-ld:WasteWaterJunction:junction4
+                    n2o:
+                      type: Property
+                      value: 380
+                    name:
+                      type: Property
+                      value: Off Gas Stack 2
+                    o2:
+                      type: Property
+                      value: 18.6
+                    startsAt:
+                      type: Relationship
+                      object: urn:ngsi-ld:WasteWaterJunction:junction3
+                    '@context':
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.WasteWater/master/context.jsonld
+components:
+  schemas:
+    OffGasStack:
+      $ref: https://smart-data-models.github.io/dataModel.WasteWater/OffGasStack/model.yaml#/OffGasStack

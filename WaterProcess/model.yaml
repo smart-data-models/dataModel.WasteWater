@@ -5,36 +5,36 @@ WaterProcess:
       description: The mailing address
       properties:
         addressCountry:
-          description: 'The country. For example, Spain'
+          description: The country. For example, Spain
           type: string
           x-ngsi:
             model: https://schema.org/addressCountry
             type: Property
         addressLocality:
-          description: 'The locality in which the street address is, and which is in the region'
+          description: The locality in which the street address is, and which is in the region
           type: string
           x-ngsi:
             model: https://schema.org/addressLocality
             type: Property
         addressRegion:
-          description: 'The region in which the locality is, and which is in the country'
+          description: The region in which the locality is, and which is in the country
           type: string
           x-ngsi:
             model: https://schema.org/addressRegion
             type: Property
         district:
-          description: 'A district is a type of administrative division that, in some countries, is managed by the local government'
+          description: A district is a type of administrative division that, in some countries, is managed by the local government
           type: string
           x-ngsi:
             type: Property
         postOfficeBoxNumber:
-          description: 'The post office box number for PO box addresses. For example, 03578'
+          description: The post office box number for PO box addresses. For example, 03578
           type: string
           x-ngsi:
             model: https://schema.org/postOfficeBoxNumber
             type: Property
         postalCode:
-          description: 'The postal code. For example, 24004'
+          description: The postal code. For example, 24004
           type: string
           x-ngsi:
             model: https://schema.org/https://schema.org/postalCode
@@ -55,7 +55,7 @@ WaterProcess:
         model: https://schema.org/address
         type: Property
     alkalinity:
-      description: 'The intake volume of the pump station. All units are accepted in [CEFACT](https://www.unece.org/cefact.html) code'
+      description: The intake volume of the pump station. All units are accepted in [CEFACT](https://www.unece.org/cefact.html) code
       type: number
       x-ngsi:
         model: https://schema.org/Number
@@ -80,7 +80,7 @@ WaterProcess:
         type: Property
         units: mg/l
     chromaticity:
-      description: 'The chromaticity of the processed water. All units are accepted in [CEFACT](https://www.unece.org/cefact.html) code'
+      description: The chromaticity of the processed water. All units are accepted in [CEFACT](https://www.unece.org/cefact.html) code
       type: number
       x-ngsi:
         model: https://schema.org/Number
@@ -121,7 +121,7 @@ WaterProcess:
                 type: Property
           description: This property links a contact point to information about when the contact point is not available. The details are provided using the Opening Hours Specification class
           x-ngsi:
-            model: http://schema.org/hoursAvailable
+            model: https://schema.org/hoursAvailable
             type: Relationship
         availableLanguage:
           anyOf:
@@ -130,7 +130,7 @@ WaterProcess:
                 - items:
                     type: string
                   type: array
-          description: 'A language someone may use with or at the item, service or place. Please use one of the language codes from the IETF BCP 47 standard. It is implemented the Text option but it could be also Language'
+          description: A language someone may use with or at the item, service or place. Please use one of the language codes from the IETF BCP 47 standard. It is implemented the Text option but it could be also Language
           x-ngsi:
             model: http://schema.org/availableLanguage
             type: Property
@@ -156,10 +156,10 @@ WaterProcess:
           x-ngsi:
             type: Property
         faxNumber:
-          description: The fax number
+          description: The fax number of the item
           type: string
           x-ngsi:
-            model: http://schema.org/Text
+            model: https://schema.org/Text
             type: Property
         name:
           description: The name of this item
@@ -170,7 +170,7 @@ WaterProcess:
           description: The product or service this support contact point is related to (such as product support for a particular product line). This can be a specific product or product line (e.g. 'iPhone') or a general category of products or services (e.g. 'smartphones')
           type: string
           x-ngsi:
-            model: http://schema.org/Text
+            model: https://schema.org/Text
             type: Property
         telephone:
           description: Telephone of this contact
@@ -225,22 +225,28 @@ WaterProcess:
             type: Property
       description: Unique identifier of the entity
       x-ngsi:
-        type: Property
+        type: Relationship
     location:
-      description: 'Geojson reference to the item. It can be Point, LineString, Polygon, MultiPoint, MultiLineString or MultiPolygon'
+      description: Geojson reference to the item. It can be Point, LineString, Polygon, MultiPoint, MultiLineString or MultiPolygon
       oneOf:
         - description: Geojson reference to the item. Point
           properties:
             bbox:
+              description: BBox of the  Point
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the Point
               items:
                 type: number
               minItems: 2
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - Point
@@ -255,11 +261,15 @@ WaterProcess:
         - description: Geojson reference to the item. LineString
           properties:
             bbox:
+              description: BBox coordinates of the LineString
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the LineString
               items:
                 items:
                   type: number
@@ -267,6 +277,8 @@ WaterProcess:
                 type: array
               minItems: 2
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - LineString
@@ -281,11 +293,15 @@ WaterProcess:
         - description: Geojson reference to the item. Polygon
           properties:
             bbox:
+              description: BBox coordinates of the Polygon
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the Polygon
               items:
                 items:
                   items:
@@ -295,6 +311,8 @@ WaterProcess:
                 minItems: 4
                 type: array
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - Polygon
@@ -309,17 +327,23 @@ WaterProcess:
         - description: Geojson reference to the item. MultiPoint
           properties:
             bbox:
+              description: BBox coordinates of the LineString
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the MulitPoint
               items:
                 items:
                   type: number
                 minItems: 2
                 type: array
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - MultiPoint
@@ -334,11 +358,15 @@ WaterProcess:
         - description: Geojson reference to the item. MultiLineString
           properties:
             bbox:
+              description: BBox coordinates of the LineString
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the MultiLineString
               items:
                 items:
                   items:
@@ -348,6 +376,8 @@ WaterProcess:
                 minItems: 2
                 type: array
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - MultiLineString
@@ -367,6 +397,7 @@ WaterProcess:
               minItems: 4
               type: array
             coordinates:
+              description: Coordinates of the MultiPolygon
               items:
                 items:
                   items:
@@ -378,6 +409,8 @@ WaterProcess:
                   type: array
                 type: array
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - MultiPolygon
@@ -397,14 +430,14 @@ WaterProcess:
       x-ngsi:
         type: Property
     operationStatus:
-      description: ""
+      description: ''
       enum:
         - normal
         - watch
         - warning
       type: string
       x-ngsi:
-        model: 'https://schema.org/Text.ss The operation status of the water proce'
+        model: https://schema.org/Text.ss The operation status of the water proce
         type: Property
     owner:
       description: A List containing a JSON encoded sequence of characters referencing the unique Ids of the owner(s)
@@ -424,7 +457,7 @@ WaterProcess:
               type: Property
         description: Unique identifier of the entity
         x-ngsi:
-          type: Property
+          type: Relationship
       type: array
       x-ngsi:
         type: Property
@@ -436,7 +469,7 @@ WaterProcess:
       x-ngsi:
         type: Property
     residualChlorine:
-      description: 'The intake volume of the pump station. All units are accepted in [CEFACT](https://www.unece.org/cefact.html) code'
+      description: The intake volume of the pump station. All units are accepted in [CEFACT](https://www.unece.org/cefact.html) code
       type: number
       x-ngsi:
         model: https://schema.org/Number
@@ -455,12 +488,12 @@ WaterProcess:
       x-ngsi:
         type: Property
     source:
-      description: 'A sequence of characters giving the original source of the entity data as a URL. Recommended to be the fully qualified domain name of the source provider, or the URL to the source object'
+      description: A sequence of characters giving the original source of the entity data as a URL. Recommended to be the fully qualified domain name of the source provider, or the URL to the source object
       type: string
       x-ngsi:
         type: Property
     temperature:
-      description: 'The temperature of the processed water. All units are accepted in [CEFACT](https://www.unece.org/cefact.html) code'
+      description: The temperature of the processed water. All units are accepted in [CEFACT](https://www.unece.org/cefact.html) code
       type: number
       x-ngsi:
         model: https://schema.org/Number
@@ -489,7 +522,7 @@ WaterProcess:
         type: Property
         units: mg/l
     turbidity:
-      description: 'Amount of light scattered by particles in the water column. Unit:''NTU'
+      description: Amount of light scattered by particles in the water column. Unit:'NTU
       minimum: 0
       type: number
       x-ngsi:
@@ -520,9 +553,9 @@ WaterProcess:
     - id
     - type
   type: object
-  x-derived-from: ""
-  x-disclaimer: 'Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2022 Contributors to Smart Data Models Program'
+  x-derived-from: ''
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
   x-license-url: https://github.com/smart-data-models/dataModel.WasteWater/blob/master/WaterProcess/LICENSE.md
   x-model-schema: https://smart-data-models.github.io/dataModel.WasteWater/schema.json
-  x-model-tags: ""
+  x-model-tags: ''
   x-version: 0.0.1

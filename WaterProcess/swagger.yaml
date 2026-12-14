@@ -1,52 +1,101 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    WaterProcess: 
-      $ref: "https://smart-data-models.github.io/dataModel.WasteWater/WaterProcess/model.yaml#/WaterProcess"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.WasteWater/WaterProcess/swagger.yaml
 info:
-  description:  |
-    The data model is intended to provide information about water process at water purification plant or water treatment plant
   title: WaterProcess
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - WaterProcess
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.WasteWater/WaterProcess/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.WasteWater/WaterProcess/examples/example-normalized.jsonld"
+  description: The data model is intended to provide information about water process at water purification plant or water treatment plant
+  version: 0.0.1
+externalDocs:
+  description: WaterProcess data model
+  url: https://github.com/smart-data-models/dataModel.WasteWater/tree/master/WaterProcess
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getWaterProcessEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - WaterProcess
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/WaterProcess'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.WasteWater/WaterProcess/examples/example.jsonld'
+                  value:
+                  - id: urn:waterdna:haemil:WaterProcess_01
+                    type: WaterProcess
+                    location:
+                      type: Point
+                      coordinates:
+                      - 127.266663
+                      - 36.524677
+                    name: inflow process at water treatment plant 1
+                    waterProcessType: inflow
+                    tn: 73.152
+                    tp: 6.1
+                    tss: 130.9
+                    '@context':
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                    - http://uri.citydatahub.kr/ngsi-ld/water.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.WasteWater/WaterProcess/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:waterdna:haemil:WaterProcess_01
+                    type: WaterProcess
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 127.266663
+                        - 36.524677
+                    name:
+                      type: Property
+                      value: inflow process at water treatment plant 1
+                    waterProcessType:
+                      type: Property
+                      value: inflow
+                    tn:
+                      type: Property
+                      value: 73.152
+                    tp:
+                      type: Property
+                      value: 6.1
+                    tss:
+                      type: Property
+                      value: 130.9
+                    '@context':
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                    - http://uri.citydatahub.kr/ngsi-ld/water.jsonld
+components:
+  schemas:
+    WaterProcess:
+      $ref: https://smart-data-models.github.io/dataModel.WasteWater/WaterProcess/model.yaml#/WaterProcess

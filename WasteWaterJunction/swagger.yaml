@@ -1,52 +1,127 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    WasteWaterJunction: 
-      $ref: "https://smart-data-models.github.io/dataModel.WasteWater/WasteWaterJunction/model.yaml#/WasteWaterJunction"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.WasteWater/WasteWaterJunction/swagger.yaml
 info:
-  description:  |
-    This entity contains an harmonised description of a generic Junction made for the Wastewater treatment domain. Junctions could be in place in certain sections of thetreatment plant. In wastewater treatment purposes, the junction is most useful if it is a locationof a sensor that measures a specific variable.
   title: WasteWaterJunction
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - WasteWaterJunction
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.WasteWater/WasteWaterJunction/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.WasteWater/WasteWaterJunction/examples/example-normalized.jsonld"
+  description: This entity contains an harmonised description of a generic Junction made for the Wastewater treatment domain. Junctions could be in place in certain sections of thetreatment plant. In wastewater treatment purposes, the junction is most useful if it is a locationof a sensor that measures a specific variable.
+  version: 0.0.1
+externalDocs:
+  description: WasteWaterJunction data model
+  url: https://github.com/smart-data-models/dataModel.WasteWater/tree/master/WasteWaterJunction
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getWasteWaterJunctionEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - WasteWaterJunction
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/WasteWaterJunction'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.WasteWater/WasteWaterJunction/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:WasteWaterJunction:junction2
+                    type: WasteWaterJunction
+                    bod: 2.44
+                    cod: 36.6
+                    description: A junction in the treatment lane representing a sampling location for the effluent wastewater.
+                    do: 1.2
+                    flowrate: 27650
+                    name: Junction 2
+                    nh4: 0.5
+                    no3: 5.2
+                    pH: 7.8
+                    po4: 0.29
+                    redox: 250
+                    startsAt: urn:ngsi-ld:WasteWaterTank:secondarySettler2a
+                    temperature: 16
+                    tn: 7.18
+                    toc: 16.28
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.WasteWater/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.WasteWater/WasteWaterJunction/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:WasteWaterJunction:junction2
+                    type: WasteWaterJunction
+                    bod:
+                      type: Property
+                      value: 2.44
+                    cod:
+                      type: Property
+                      value: 36.6
+                    description:
+                      type: Property
+                      value: A junction in the treatment lane representing a sampling location for the effluent wastewater.
+                    do:
+                      type: Property
+                      value: 1.2
+                    flowrate:
+                      type: Property
+                      value: 27650
+                    name:
+                      type: Property
+                      value: Junction 2
+                    nh4:
+                      type: Property
+                      value: 0.5
+                    no3:
+                      type: Property
+                      value: 5.2
+                    pH:
+                      type: Property
+                      value: 7.8
+                    po4:
+                      type: Property
+                      value: 0.29
+                    redox:
+                      type: Property
+                      value: 250
+                    startsAt:
+                      type: Relationship
+                      object: urn:ngsi-ld:WasteWaterTank:secondarySettler2a
+                    temperature:
+                      type: Property
+                      value: 16
+                    tn:
+                      type: Property
+                      value: 7.18
+                    toc:
+                      type: Property
+                      value: 16.28
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.WasteWater/master/context.jsonld
+components:
+  schemas:
+    WasteWaterJunction:
+      $ref: https://smart-data-models.github.io/dataModel.WasteWater/WasteWaterJunction/model.yaml#/WasteWaterJunction

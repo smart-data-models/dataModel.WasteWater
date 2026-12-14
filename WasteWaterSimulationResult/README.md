@@ -7,7 +7,7 @@ Version: 0.0.1
 This entity contains an harmonised description of a WasteWaterSimulationResults made for the Wastewater treatment domain. The entity contains properties that are parameters which have been predicted or forecasted by models through a simulation.
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.WasteWater/WasteWaterSimulationResult/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.WasteWater/WasteWaterSimulationResult/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.WasteWater/blob/master/WasteWaterSimulationResult/doc/spec.md)
 
