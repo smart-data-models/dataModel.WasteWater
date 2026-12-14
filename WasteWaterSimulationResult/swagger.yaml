@@ -1,52 +1,90 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    WasteWaterSimulationResult: 
-      $ref: "https://smart-data-models.github.io/dataModel.WasteWater/WasteWaterSimulationResult/model.yaml#/WasteWaterSimulationResult"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.WasteWater/WasteWaterSimulationResult/swagger.yaml
 info:
-  description:  |
-    This entity contains an harmonised description of a WasteWaterSimulationResults made for the Wastewater treatment domain. The entity contains properties that are parameters which have been predicted or forecasted by models through a simulation.
   title: WasteWaterSimulationResult
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - WasteWaterSimulationResult
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.WasteWater/WasteWaterSimulationResult/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.WasteWater/WasteWaterSimulationResult/examples/example-normalized.jsonld"
+  description: This entity contains an harmonised description of a WasteWaterSimulationResults made for the Wastewater treatment domain. The entity contains properties that are parameters which have been predicted or forecasted by models through a simulation.
+  version: 0.0.1
+externalDocs:
+  description: WasteWaterSimulationResult data model
+  url: https://github.com/smart-data-models/dataModel.WasteWater/tree/master/WasteWaterSimulationResult
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getWasteWaterSimulationResultEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - WasteWaterSimulationResult
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/WasteWaterSimulationResult'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.WasteWater/WasteWaterSimulationResult/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:WasteWaterSimulationResults:dataValidation
+                    type: WasteWaterSimulationResult
+                    description: AI-based data validation application. Simulation of NH4 and NO3 parameters in aerobic tank of bioreactor using deep learning models.
+                    name: Data Validation
+                    nh4: 1.83
+                    no3: 6.27
+                    '@context':
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.WasteWater/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.WasteWater/WasteWaterSimulationResult/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:WasteWaterSimulationResults:dataValidation
+                    type: WasteWaterSimulationResult
+                    description:
+                      type: Property
+                      value: AI-based data validation application. Simulation of NH4 and NO3 parameters in aerobic tank of bioreactor using deep learning models.
+                    name:
+                      type: Property
+                      value: Data Validation
+                    nh4:
+                      type: Property
+                      value: 1.83
+                      providedBy:
+                        type: Relationship
+                        object: urn:ngsi-ld:WasteWaterTank:aerobicTank02
+                    no3:
+                      type: Property
+                      value: 6.27
+                      providedBy:
+                        type: Relationship
+                        object: urn:ngsi-ld:WasteWaterTank:aerobicTank02
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.WasteWater/master/context.jsonld
+components:
+  schemas:
+    WasteWaterSimulationResult:
+      $ref: https://smart-data-models.github.io/dataModel.WasteWater/WasteWaterSimulationResult/model.yaml#/WasteWaterSimulationResult

@@ -1,52 +1,115 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    WasteWaterTank: 
-      $ref: "https://smart-data-models.github.io/dataModel.WasteWater/WasteWaterTank/model.yaml#/WasteWaterTank"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.WasteWater/WasteWaterTank/swagger.yaml
 info:
-  description:  |
-    This entity contains an harmonised description of a generic Tank made for the Wastewater treatment domain. For a given type of tank, all possible variables that can be measures are listed as properties. In the description property, the type of tank (anaerobic, pre-dinitrification, nitrification etc.)can be defined.
   title: WasteWaterTank
-  version: "0.1.0"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - WasteWaterTank
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.WasteWater/WasteWaterTank/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.WasteWater/WasteWaterTank/examples/example-normalized.jsonld"
+  description: This entity contains an harmonised description of a generic Tank made for the Wastewater treatment domain. For a given type of tank, all possible variables that can be measures are listed as properties. In the description property, the type of tank (anaerobic, pre-dinitrification, nitrification etc.)can be defined.
+  version: 0.1.0
+externalDocs:
+  description: WasteWaterTank data model
+  url: https://github.com/smart-data-models/dataModel.WasteWater/tree/master/WasteWaterTank
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getWasteWaterTankEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - WasteWaterTank
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/WasteWaterTank'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.WasteWater/WasteWaterTank/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:WasteWaterTank:aerobicTank2
+                    type: WasteWaterTank
+                    description: Aerobic tank in treatment lane 2.
+                    do: 1.2
+                    endsAt: urn:ngsi-ld:WasteWaterTank:secondarySettler2a
+                    name: Aerobic Tank 2
+                    nh4: 1.3
+                    no3: 5.2
+                    pH: 7.8
+                    redox: 250
+                    sludgeLevel: 0.8
+                    startsAt: urn:ngsi-ld:WasteWaterTank:facultativeTank2
+                    temperature: 16
+                    tss: 3500
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.WasteWater/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.WasteWater/WasteWaterTank/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:WasteWaterTank:aerobicTank2
+                    type: WasteWaterTank
+                    description:
+                      type: Property
+                      value: Aerobic tank in treatment lane 2.
+                    do:
+                      type: Property
+                      value: 1.2
+                    endsAt:
+                      type: Relationship
+                      object: urn:ngsi-ld:WasteWaterTank:secondarySettler2a
+                    name:
+                      type: Property
+                      value: Aerobic Tank 2
+                    nh4:
+                      type: Property
+                      value: 1.3
+                    no3:
+                      type: Property
+                      value: 5.2
+                    pH:
+                      type: Property
+                      value: 7.8
+                    redox:
+                      type: Property
+                      value: 250
+                    sludgeLevel:
+                      type: Property
+                      value: 0.8
+                    startsAt:
+                      type: Relationship
+                      object: urn:ngsi-ld:WasteWaterTank:facultativeTank2
+                    temperature:
+                      type: Property
+                      value: 16
+                    tss:
+                      type: Property
+                      value: 3500
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.WasteWater/master/context.jsonld
+components:
+  schemas:
+    WasteWaterTank:
+      $ref: https://smart-data-models.github.io/dataModel.WasteWater/WasteWaterTank/model.yaml#/WasteWaterTank
